@@ -243,6 +243,7 @@ def scan_source(
                     span = _public_env_value(line, match.end())
                     if span is not None:
                         value = line[slice(*span)]
+                        severity = secret_severity(kind, value, match.group(0), severity)
                 if snippet is None:
                     snippet = _snippet(line)
                 finding = {
